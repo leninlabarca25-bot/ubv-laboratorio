@@ -1,0 +1,25 @@
+# Seguridad y enrutamiento básico para Apache (Render y XAMPP)
+Options -Indexes
+DirectoryIndex index.php login.php
+
+# Bloquear acceso directo a directorios internos
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|database|includes|scripts)(/|$) - [F,L,NC]
+</IfModule>
+
+# Bloquear archivos sensibles, documentación interna y scripts SQL
+<FilesMatch "\.(sql|md|bat|sh|env|ini|log|yml|yaml|bak|txt)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

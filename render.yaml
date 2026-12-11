@@ -1,0 +1,46 @@
+# Render Blueprint (Plan Gratuito · 100% Free Tier)
+# Despliega UBV Laboratorio (PHP 8.2 + Apache) con sus DOS bases de datos:
+#   1) PostgreSQL administrado en Render (persistente, plan free).
+#   2) MySQL/MariaDB embebido dentro del contenedor (sincronizado automáticamente
+#      desde PostgreSQL en cada arranque para que nunca pierda datos al dormir).
+#
+# Opcional: si luego deseas usar un MySQL externo (ej. Aiven Free MySQL o Clever Cloud),
+# basta agregar MYSQL_URL (o MYSQL_HOST/MYSQL_PORT/MYSQL_DATABASE/MYSQL_USER/MYSQL_PASSWORD)
+# y MYSQL_SSL=true en el panel de Render; el contenedor desactiva MariaDB local solo.
+
+databases:
+  - name: ubv-lab-postgres
+    databaseName: ubv_laboratorio
+    user: ubv_user
+    region: oregon
+    plan: free
+
+services:
+  - type: web
+    name: ubv-lab-web
+    runtime: docker
+    region: oregon
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ubv-lab-postgres
+          property: connectionString
+      - key: PGSQL_SSLMODE
+        value: require
+      - key: MYSQL_EMBEDDED
+        value: "true"
+      - key: MYSQL_DATABASE
+        value: ubv_laboratorio
+      - key: MYSQL_USER
+        value: ubv_app
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: AUTO_INIT_DB
+        value: "true"
+      - key: INSTALL_TOKEN
+        generateValue: true
+      - key: APP_TIMEZONE
+        value: America/Caracas

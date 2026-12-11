@@ -1,0 +1,70 @@
+# Entorno local opcional con Docker Compose (PHP + MySQL 8 + PostgreSQL 16)
+# Uso: docker compose up --build
+# Abre: http://localhost:8080/login.php
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ubv_laboratorio
+      POSTGRES_USER: ubv_user
+      POSTGRES_PASSWORD: ubv_pg_dev_password
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ubv_user -d ubv_laboratorio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ubv_laboratorio
+      MYSQL_USER: ubv_app
+      MYSQL_PASSWORD: ubv_mysql_dev_password
+      MYSQL_ROOT_PASSWORD: ubv_root_dev_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-pubv_root_dev_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:10000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: "10000"
+      PGSQL_HOST: postgres
+      PGSQL_PORT: "5432"
+      PGSQL_DATABASE: ubv_laboratorio
+      PGSQL_USER: ubv_user
+      PGSQL_PASSWORD: ubv_pg_dev_password
+      PGSQL_SSLMODE: disable
+      MYSQL_EMBEDDED: "false"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ubv_laboratorio
+      MYSQL_USER: ubv_app
+      MYSQL_PASSWORD: ubv_mysql_dev_password
+      MYSQL_SSL: "false"
+      AUTO_INIT_DB: "true"
+      INSTALL_TOKEN: dev_install_token_123
+      APP_TIMEZONE: America/Caracas
+
+volumes:
+  pg_data:
+  mysql_data:

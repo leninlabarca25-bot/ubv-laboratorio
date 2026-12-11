@@ -1,0 +1,63 @@
+============================================================
+ UBV LABORATORIO - PAQUETE PORTABLE
+============================================================
+
+Este paquete trae el sistema completo y un instalador que
+crea las cuentas de esta entrega, como si fueran las
+originales del proyecto.
+
+CONTENIDO
+---------
+ubv-lab\        El sistema (copiar a C:\xampp\htdocs\ubv-lab)
+documentacion\  Manual de instalacion en Word y PDF
+INICIAR_SISTEMA.bat    Abre XAMPP y el sistema en el navegador
+LEEME.txt       Este archivo
+
+USUARIOS QUE CREA EL INSTALADOR
+-------------------------------
+Administrador : 31249847    clave: lenin654321
+Docente       : 8855669932  clave: 12345678999
+Estudiantes   : 33333333    clave: 123456
+                44444444    clave: 123456
+
+INSTALACION EN LA OTRA COMPUTADORA (resumen)
+--------------------------------------------1. Instale XAMPP en C:\xampp (Apache y MySQL en verde).
+2. Instale PostgreSQL 18 en C:\Program Files\PostgreSQL\18,
+   puerto 5432 y contrasena del usuario postgres: 123456789.
+3. Active en C:\xampp\php\php.ini:
+       extension=pdo_pgsql
+       extension=pgsql
+   y reinicie Apache.
+4. Copie la carpeta ubv-lab de este paquete a:
+       C:\xampp\htdocs\ubv-lab
+5. Abra en el navegador:
+       http://localhost/ubv-lab/instalar.php
+   y pulse el boton "Instalar / Reinstalar bases de datos".
+   Se crean las 10 tablas y los usuarios de arriba.
+6. Abra http://localhost/ubv-lab/login.php e inicie sesion
+   con el administrador 31249847 / lenin654321.
+
+DESCARGAS DE CARGA ACADEMICA
+----------------------------
+En el modulo Carga Academica, los tres roles (Administrador,
+Docente y Estudiante) ven dos botones: Excel y PDF.
+Descargan el reporte completo (indicadores, unidades
+curriculares y secciones) sin necesidad de internet.
+
+SEGURIDAD DE LA RECUPERACION DE CLAVE
+-------------------------------------
+La pantalla "Recuperar clave" incluye un captcha: una
+imagen con 5 caracteres que hay que escribir para
+continuar. Evita que programas automaticos prueben
+cedulas o respuestas. El codigo vence a los 5 minutos y,
+tras varios fallos, se bloquean los intentos por unos
+minutos.
+
+IMPORTANTE
+----------
+- instalar.php borra y recrea las tablas cada vez que se
+  ejecuta. No lo vuelva a ejecutar despues de cargar
+  informacion propia sin hacer antes una copia.
+- Si la computadora destino ya tiene MySQL en el puerto 3306 o
+  PostgreSQL en 5432, detenga ese servicio antes.
+- El manual completo esta en documentacion\.

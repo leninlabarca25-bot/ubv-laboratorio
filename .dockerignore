@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+documentacion/
+INICIAR_SISTEMA.bat
+LEEME.txt
+DESPLIEGUE_RENDER.md
+docker-compose.yml
+render.yaml
+ubv-lab/INICIAR_SISTEMA.bat
+ubv-lab/GUIA_PORTABLE.md
+ubv-lab/prompt_gemini_base_datos_II.md
+ubv-lab/README.md
+*.docx
+*.pdf
